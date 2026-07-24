@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SpotInfoBox from '@/components/SpotInfoBox';
@@ -34,6 +35,7 @@ export async function generateMetadata({
       locale: ogLocaleMap[locale],
       siteName: 'Seoul Bites & Sights',
       url: pathSuffix,
+      ...(spot.images?.[0] ? { images: [spot.images[0]] } : {}),
     },
   };
 }
@@ -58,6 +60,20 @@ export default async function SpotDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSpotJsonLd(spot, locale)) }}
       />
       <Link href={`/${locale}/areas/${spot.area}`}>← Back to {area?.name[locale] ?? spot.area}</Link>
+
+      {spot.images?.[0] && (
+        <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', borderRadius: 12, overflow: 'hidden', margin: '16px 0' }}>
+          <Image
+            src={spot.images[0]}
+            alt={spot.title[locale]}
+            fill
+            sizes="(max-width: 960px) 100vw, 960px"
+            style={{ objectFit: 'cover' }}
+            priority
+          />
+        </div>
+      )}
+
       <h1>{spot.title[locale]}</h1>
       <p style={{ color: 'var(--color-muted)' }}>
         {spot.type === 'food' ? 'Food' : 'Attraction'} · {area?.name[locale] ?? spot.area}

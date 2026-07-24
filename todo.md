@@ -45,8 +45,8 @@
 - [x] `AreaCard` + `.module.css`
 - [x] `SpotCard` + `.module.css`
 - [x] `SpotTypeFilter` — 필터 칩, `flexWrap` 처리 완료
-- [x] `SpotInfoBox` + `.module.css`
-- [ ] **사진/이미지 컴포넌트** — 없음. 사진은 호스팅하지 않고 구글맵 링크로만 연결하기로 결정 (저작권 리스크) → 만들 계획 없음, 결정사항으로 기록됨
+- [x] `SpotInfoBox` + `.module.css` — `englishMenu` 미확인(undefined) 시 "Unconfirmed" 표시로 수정 (이전엔 무조건 "No"로 잘못 표시되던 버그)
+- [x] **사진/이미지** — `Spot.images` 필드 추가, `SpotCard`/스팟 상세 페이지에 `next/image`로 렌더링. **정책 변경(2026-07-25)**: 애초엔 링크만 걸기로 했으나, 사용자가 저작권 리스크를 인지하고 캐치테이블 사진을 직접 다운로드해 호스팅하는 쪽으로 재결정 (`public/images/spots/`)
 
 ---
 
@@ -57,18 +57,19 @@
 - [x] `i18n.ts` — 로케일 라벨/경로 치환
 - [x] `seo.ts` — `SITE_URL`, hreflang alternates, OG locale map
 - [x] `structured-data.ts` — JSON-LD 빌더
-- [ ] **실제 콘텐츠로 교체** — 지금 12개 스팟은 전부 플레이스홀더 텍스트/영업시간/가격. PRD의 "지어내지 않고 확인" 원칙상 실제 자료로 교체 필요 (사용자가 직접 조사하거나 자료 제공)
+- [x] **캐치테이블 기반 실제 스팟 4개 추가** — 지역당 1개(명동: Taj, 북촌: 무구옥, 종로: 진가와, 남산: N Grill), 평점/메뉴/가격/사진 전부 실제 자료. `hours`/`englishMenu`는 페이지에 명시 안 돼 있어 "unverified"로 정직하게 표시 중 — 정확한 값 확인되면 업데이트 필요
+- [x] **유튜브(@yougotoo) 리서치로 2개 추가** — 도량(종로/서촌, 흑백요리사 임태훈 셰프, 캐치테이블 교차검증 + 실제 영업시간/사진 확보), 삼청동수제비(북촌, 서울시 공식 관광 사이트 출처 — 주소/가격대 확인, **사진은 아직 없음**: 캐치테이블에 없는 곳이라 다른 사진 소스 승인이 필요함)
+- [ ] **나머지 12개(초기 스캐폴드)는 여전히 플레이스홀더** — 순차적으로 실제 소스로 교체 필요
 
 ---
 
 ## SEO / NFR
 
 - [x] hreflang (`en`/`ja`/`zh`/`x-default`) + canonical
-- [x] `app/sitemap.ts` (51개 URL: 3언어 × (홈1+지역4+스팟12))
+- [x] `app/sitemap.ts` (69페이지 기준: 3언어 × (홈1+지역4+스팟16))
 - [x] `app/robots.ts`
-- [x] JSON-LD (`Restaurant`/`TouristAttraction`, `hasMap`)
-- [x] OG title/description
-- [ ] OG 이미지 — 사진 정책상 보류
+- [x] JSON-LD (`Restaurant`/`TouristAttraction`, `hasMap`, 사진 있으면 `image` 포함)
+- [x] OG title/description + 사진 있는 스팟은 OG 이미지도 포함
 - [ ] favicon / `app/icon.png` / manifest — 아직 없음, PRD 필수항목은 아니지만 있으면 좋음
 - [ ] Lighthouse 90+ 실측 — 사진 없는 지금은 사실상 통과할 것으로 예상되나 아직 측정 안 함
 

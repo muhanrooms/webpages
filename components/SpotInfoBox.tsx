@@ -20,7 +20,7 @@ export default function SpotInfoBox({ spot }: { spot: Spot }) {
       {spot.type === 'food' && (
         <div className={styles.row}>
           <span className={styles.label}>English menu</span>
-          <span>{spot.englishMenu ? 'Yes' : 'No'}</span>
+          <span>{spot.englishMenu === undefined ? 'Unconfirmed' : spot.englishMenu ? 'Yes' : 'No'}</span>
         </div>
       )}
 
