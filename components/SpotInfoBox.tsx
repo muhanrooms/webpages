@@ -1,5 +1,4 @@
 import type { Spot } from '@/lib/content';
-import { formatPrice } from '@/lib/format';
 import styles from './SpotInfoBox.module.css';
 
 export default function SpotInfoBox({ spot }: { spot: Spot }) {
@@ -11,7 +10,7 @@ export default function SpotInfoBox({ spot }: { spot: Spot }) {
       </div>
       <div className={styles.row}>
         <span className={styles.label}>Price</span>
-        <span>{formatPrice(spot.priceRange)}</span>
+        <span>{spot.priceInfo}</span>
       </div>
       <div className={styles.row}>
         <span className={styles.label}>Reservation required</span>
